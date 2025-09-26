@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghid de Utilizare - LinkedIn Automation Suite</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        header h1 {
+            color: #0073b1; /* LinkedIn Blue */
+            font-size: 2.5em;
+            margin: 0;
+        }
+        header p {
+            font-size: 1.1em;
+            color: #6c757d;
+        }
+        h2 {
+            color: #0073b1;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+        }
+        h3 {
+            color: #343a40;
+            font-size: 1.4em;
+            margin-top: 30px;
+        }
+        .icon {
+            margin-right: 15px;
+            font-size: 1.5em;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        ul li {
+            background-color: #f8f9fa;
+            border-left: 4px solid #0073b1;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+        code {
+            background-color: #e9ecef;
+            color: #c7254e;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .warning-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .warning-box h3 {
+            color: #856404;
+            margin-top: 0;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LinkedIn Automation Suite</h1>
+            <p>Ghid complet de utilizare și bune practici</p>
+        </header>
+
+        <section class="section">
+            <h2><span class="icon">📜</span>Descriere Generală</h2>
+            <p>
+                <strong>LinkedIn Automation Suite</strong> este o aplicație desktop concepută pentru a automatiza două procese cheie pe LinkedIn, oferind control deplin utilizatorului:
+            </p>
+            <ol>
+                <li><strong>Extragerea de Companii:</strong> Caută joburi pe baza unor cuvinte cheie și extrage o listă de companii unice care au postat anunțuri.</li>
+                <li><strong>Trimiterea de Mesaje:</strong> Contactează automat companiile dintr-o listă predefinită cu un mesaj standard.</li>
+            </ol>
+        </section>
+
+        <section class="section">
+            <h2><span class="icon">⚙️</span>Capabilități</h2>
+            <h3>Tab 1: Extrage Companii</h3>
+            <ul>
+                <li><strong>Căutare Multi-Keyword:</strong> Procesează o listă de cuvinte cheie dintr-un fișier Excel.</li>
+                <li><strong>Control Paginare:</strong> Permite extragerea datelor de pe un număr nelimitat de pagini, la decizia utilizatorului.</li>
+                <li><strong>Salvare Separată:</strong> Salvează rezultatele în fișiere Excel distincte pentru fiecare cuvânt cheie (ex: <code>companii_extrase_Python.xlsx</code>).</li>
+                <li><strong>Date Complete:</strong> Colectează Numele, Locația și Link-ul direct către pagina LinkedIn a companiei.</li>
+                <li><strong>Fără Duplicate:</strong> Asigură o listă finală curată, eliminând companiile duplicate în timp real.</li>
+                <li><strong>Control Detaliat:</strong> Oferă opțiuni pentru a opri extragerea pentru cuvântul cheie curent sau pentru a opri complet procesul.</li>
+            </ul>
+
+            <h3>Tab 2: Trimite Mesaje</h3>
+            <ul>
+                <li><strong>Contactare din Listă:</strong> Citește o listă de companii dintr-un fișier Excel.</li>
+                <li><strong>Navigare Precisă:</strong> Folosește link-ul direct al companiei pentru a evita ambiguitățile.</li>
+                <li><strong>Mesaj Standardizat:</strong> Permite compunerea unui mesaj care va fi trimis tuturor companiilor.</li>
+                <li><strong>Subiect Automat:</strong> Selectează automat opțiunea "Careers" ca subiect al mesajului.</li>
+                <li><strong>Confirmarea Trimiterii:</strong> Verifică dacă mesajul a fost trimis cu succes și înregistrează eșecurile în log.</li>
+                <li><strong>Simulare Umană:</strong> Utilizează pauze aleatorii între mesaje pentru a reduce riscul de detecție.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2><span class="icon">🚀</span>Ghid de Utilizare</h2>
+            <h3>Pasul 1: Pregătirea Pachetului</h3>
+            <p>Asigurați-vă că aveți următoarele fișiere în același folder:</p>
+            <ul>
+                <li><code>LinkedInAutomationSuite.exe</code> - Aplicația principală.</li>
+                <li><code>chromedriver.exe</code> - Driver-ul pentru Google Chrome.</li>
+                <li>Un fișier Excel cu cuvinte cheie (ex: <code>keywords.xlsx</code>).</li>
+            </ul>
+
+            <h3>Pasul 2: Extragerea Companiilor</h3>
+            <ol>
+                <li><strong>Creați fișierul de intrare:</strong> Un fișier Excel cu o singură coloană cu antetul <code>CuvantCheie</code>.</li>
+                <li><strong>Porniți aplicația</strong> și completați datele de autentificare LinkedIn.</li>
+                <li><strong>Selectați fișierele</strong> de intrare și de ieșire.</li>
+                <li>Apăsați <strong>"Pornește Extragerea"</strong>.</li>
+                <li>La finalul fiecărei pagini, folosiți butoanele de control:
+                    <ul>
+                        <li><strong>Continuă Pagina:</strong> Trece la următoarea pagină de rezultate.</li>
+                        <li><strong>Oprește Keyword Curent:</strong> Salvează progresul și trece la următorul cuvânt cheie.</li>
+                        <li><strong>Oprește Tot Procesul:</strong> Închide complet operațiunea.</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <h3>Pasul 3: Trimiterea Mesajelor</h3>
+            <ol>
+                <li>Navigați la tab-ul "Trimite Mesaje".</li>
+                <li><strong>Selectați fișierul Excel</strong> cu companii, generat la pasul anterior.</li>
+                <li><strong>Scrieți mesajul</strong> dorit în caseta de text (minim 25 de caractere).</li>
+                <li>Apăsați <strong>"Pornește Trimiterea"</strong>.</li>
+            </ol>
+        </section>
+        
+        <section class="section warning-box">
+            <h3><span class="icon">🛠️</span>Depanare și Mentenanabilitate</h3>
+            <p>
+                <strong>Erori comune:</strong> Asigurați-vă că versiunea <code>chromedriver.exe</code> corespunde versiunii de Google Chrome. Dacă procesul se blochează, este posibil să fie necesară o intervenție manuală pentru o verificare de securitate (puzzle).
+            </p>
+            <p>
+                <strong>Notă importantă:</strong> LinkedIn își actualizează frecvent platforma. Acest lucru poate face ca scriptul să nu mai funcționeze corect. Aplicația va necesita **actualizări periodice** pentru a rămâne funcțională pe termen lung. Verificați fișierul <code>automation_log.txt</code> pentru detalii în caz de erori.
+            </p>
+        </section>
+
+        <footer>
+            <p>LinkedIn Automation Suite | Documentație v1.0</p>
+        </footer>
+    </div>
+</body>
+</html>
